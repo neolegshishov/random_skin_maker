@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir *)",
+      "Bash(python *)",
+      "Bash(venv\\scripts\\activate)",
+      "Bash(pip install *)"
+    ]
+  },
+  "$version": 3
+}

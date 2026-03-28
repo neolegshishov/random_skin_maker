@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Виртуальное окружение
+venv/
+ENV/
+env/
+
+# Flask
+instance/
+.webassets-cache
+
+# База данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Окружение
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+server.log
+
+# Redis dump
+dump.rdb
+
+# Node (если понадобится)
+node_modules/
+package-lock.json
+
+# Сборка frontend
+frontend/dist/
+
+# Временные файлы
+tmp/
+temp/
+*.tmp
+
+# Тесты
+.pytest_cache/
+.coverage
+htmlcov/

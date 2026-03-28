@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Battle - Minecraft Skin Pixel Battle</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Хедер -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">🎨 Skin Battle</h1>
+            </div>
+            <div class="header-right">
+                <div id="user-info" class="user-info hidden">
+                    <img id="user-avatar" src="" alt="Avatar" class="user-avatar">
+                    <span id="username" class="username"></span>
+                    <span id="subscriber-badge" class="subscriber-badge hidden">⭐</span>
+                </div>
+                <button id="login-btn" class="btn btn-twitch">
+                    <svg class="twitch-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+                    </svg>
+                    Войти через Twitch
+                </button>
+                <button id="logout-btn" class="btn btn-logout hidden">Выйти</button>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Левая панель - 2D редактор -->
+            <div class="editor-panel">
+                <div class="skin-header">
+                    <h2>Редактор скина</h2>
+                    <div class="skin-controls">
+                        <select id="skin-select" class="skin-select"></select>
+                        <button id="download-btn" class="btn btn-primary">Скачать PNG</button>
+                    </div>
+                </div>
+                
+                <div class="pixel-editor">
+                    <canvas id="skin-canvas" width="64" height="64"></canvas>
+                    <div class="color-picker">
+                        <input type="color" id="color-input" value="#ff0000">
+                        <div class="color-presets">
+                            <button class="color-preset" data-color="#000000"></button>
+                            <button class="color-preset" data-color="#ffffff"></button>
+                            <button class="color-preset" data-color="#ff0000"></button>
+                            <button class="color-preset" data-color="#00ff00"></button>
+                            <button class="color-preset" data-color="#0000ff"></button>
+                            <button class="color-preset" data-color="#ffff00"></button>
+                            <button class="color-preset" data-color="#00ffff"></button>
+                            <button class="color-preset" data-color="#ff00ff"></button>
+                        </div>
+                    </div>
+                    <div id="cooldown-overlay" class="cooldown-overlay hidden">
+                        <span id="cooldown-timer">0.0</span>s
+                    </div>
+                </div>
+
+                <!-- История -->
+                <div class="history-panel">
+                    <h3>История изменений</h3>
+                    <div id="history-list" class="history-list"></div>
+                </div>
+            </div>
+
+            <!-- Правая панель - 3D превью -->
+            <div class="preview-panel">
+                <h2>3D Превью</h2>
+                <div id="3d-container" class="3d-container">
+                    <canvas id="3d-canvas"></canvas>
+                </div>
+                <div class="preview-controls">
+                    <button id="rotate-btn" class="btn btn-secondary">🔄 Вращение</button>
+                    <label class="toggle-label">
+                        <input type="checkbox" id="auto-rotate" checked>
+                        Авто-вращение
+                    </label>
+                </div>
+            </div>
+        </main>
+
+        <!-- Уведомления -->
+        <div id="notifications" class="notifications"></div>
+    </div>
+
+    <!-- Библиотеки -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
